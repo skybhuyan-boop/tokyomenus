@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0f1110);--card:light-dark(#ffffff,#1a1d1b);--ink:light-dark(#1b1c1a,#eeeee8);--soft:light-dark(#62655f,#a5a9a2);
+--line:light-dark(#e4e2da,#2b2f2c);--brand:#2f5b3c;--bt:light-dark(#2f5b3c,#93cfa1);--brand2:light-dark(#e8efe9,#1f2e24);--straw:#e2b04a;--warn:#b5472d;--warnbg:light-dark(#fbeee9,#3a201a)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","PingFang TC","PingFang SC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px;border-radius:8px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.demo{background:#1b1c1a;color:#f1efe6;font-size:12.5px;line-height:1.4;padding:7px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.demo b{color:var(--straw);font-weight:700}
+.demo button{color:#f1efe6;text-decoration:underline;font-size:12.5px;white-space:nowrap}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.iconbtn svg{width:22px;height:22px}
+.langbtn{white-space:nowrap;flex:none;height:44px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+/* home */
+.hero{background:var(--brand);color:#fff;padding:28px 20px 22px;position:relative;overflow:hidden}
+.hero svg.bg{position:absolute;right:-30px;bottom:-20px;width:230px;opacity:.16}
+.mark{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font:900 44px/1 "Noto Serif JP",serif;box-shadow:0 0 0 4px rgb(255 255 255/.25)}
+.hero h1{margin:16px 0 2px;font-size:32px;line-height:1.1;letter-spacing:.01em}
+.hero .jp{font:700 15px "Noto Serif JP",serif;opacity:.85}
+.hero p{margin:10px 0 0;font-size:15px;opacity:.92;max-width:30ch}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;font-size:13.5px;font-weight:700;white-space:nowrap;background:rgb(255 255 255/.16)}
+.pill.on{background:#fff;color:var(--brand)}
+.pill.off{background:rgb(0 0 0/.25)}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.pill.y{background:var(--straw);color:#1b1c1a}
+.wrap{padding:16px}
+.feature{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;width:100%;text-align:left}
+.feature .k{font-size:12.5px;color:var(--bt);font-weight:700;text-transform:none}
+.feature .n{font-weight:700;font-size:17px;line-height:1.25;margin:2px 0}
+.feature .p{font-weight:700}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.big3 button{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;padding:10px 6px;text-align:center;line-height:1.2}
+.big3 svg{width:28px;height:28px;color:var(--bt)}
+.note{font-size:13.5px;color:var(--soft)}
+/* photo tile */
+.tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:#fff}
+.tile .tj{font:900 20px/1.15 "Noto Serif JP",serif;padding:8px;text-shadow:0 1px 8px rgb(0 0 0/.25)}
+.tile .cam{position:absolute;left:8px;bottom:6px;font-size:11px;opacity:.85;display:flex;gap:4px;align-items:center}
+.tile .cam svg{width:12px;height:12px}
+/* menu list */
+.cats{position:sticky;top:65px;z-index:15;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
+.cats button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec h2{font-size:21px;margin:22px 16px 4px;line-height:1.2}
+.sec .note{margin:0 16px 8px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:active{background:var(--brand2)}
+.row .tile{aspect-ratio:1;border-radius:12px}
+.row .tile .tj{font-size:15px}
+.row .tile .cam,.feature .tile .cam{display:none}
+.rn{font-weight:700;font-size:17px;line-height:1.25}
+.rs{font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.rj{font-size:12.5px;color:var(--soft);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.b{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--brand2);color:var(--bt);white-space:nowrap}
+.b.y{background:light-dark(#fbf1d9,#3b3016);color:light-dark(#7a5a12,#f0cd7a)}
+.b.r{background:var(--warnbg);color:var(--warn)}
+.price{font-weight:800;font-size:17px;white-space:nowrap;text-align:right}
+.tbc{display:block;font-size:11.5px;font-weight:700;color:var(--warn);white-space:nowrap}
+.chev{color:var(--soft);font-size:20px;margin-left:4px}
+/* dish sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;max-width:480px;margin:0 auto;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet .tile{border-radius:0;aspect-ratio:4/3}
+.sheet .tile .tj{font-size:34px}
+.closebar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:10px 12px;pointer-events:none}
+.closebar button{pointer-events:auto;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px)}
+.dh{padding:18px 18px 6px}
+.dh .ro{font-size:26px;line-height:1.15;font-weight:800;margin:0}
+.dh .sub{font-size:17px;color:var(--soft);margin-top:4px}
+.dh .jpn{font:700 16px "Noto Serif JP",serif;margin-top:6px}
+.dh .say{font-size:13.5px;color:var(--soft)}
+.dprice{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.dprice .price{font-size:26px}
+.blk{margin:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.blk h3{margin:0 0 8px;font-size:13.5px;color:var(--bt);font-weight:800;letter-spacing:.02em}
+.blk p{margin:0}
+.al{display:flex;flex-wrap:wrap;gap:6px}
+.al span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.al span i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt input{width:22px;height:22px;accent-color:var(--brand)}
+.opt label{flex:1;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.opt .op{color:var(--soft);white-space:nowrap}
+.addbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:10px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.qty button{width:46px;height:52px;font-size:22px;font-weight:700}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+.primary{flex:1;height:54px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:17px}
+.primary.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--soft);position:relative}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=true]{color:var(--bt)}
+.count{position:absolute;top:8px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:99px;background:var(--warn);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+/* order */
+.oi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
+.oi .rn{font-size:16px}
+.oi .qty button{width:40px;height:40px}
+.total{display:flex;justify-content:space-between;padding:16px;font-weight:800;font-size:18px}
+/* staff screen */
+.staff{position:fixed;inset:0;z-index:50;background:#fff;color:#111;overflow-y:auto;max-width:480px;margin:0 auto;padding:20px 20px 120px}
+.staff .hd{font:900 30px/1.25 "Noto Sans JP",sans-serif;margin:30px 0 18px}
+.staff ul{list-style:none;padding:0;margin:0}
+.staff li{font:700 26px/1.35 "Noto Sans JP",sans-serif;padding:14px 0;border-bottom:2px solid #eee;display:flex;justify-content:space-between;gap:10px}
+.staff li span:last-child{white-space:nowrap}
+.staff .opts{display:block;font-size:19px;color:#2f5b3c}
+.staff .alg{margin-top:20px;background:#fbeee9;color:#7d2a17;border-radius:14px;padding:14px 16px;font:700 21px/1.45 "Noto Sans JP",sans-serif}
+.staff .thanks{font:700 22px "Noto Sans JP",sans-serif;margin-top:22px}
+.staff .tip{color:#666;font-size:14px;margin-top:20px}
+.staff .x{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(440px,calc(100% - 40px))}
+/* rules */
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rule .ic{width:44px;height:44px;border-radius:12px;background:var(--brand2);color:var(--bt);display:grid;place-items:center}
+.rule .ic svg{width:24px;height:24px}
+.rule h3{margin:0;font-size:17px}
+.rule p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.phr{display:grid;gap:8px;padding:6px 16px 16px}
+.phr>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.phr .say1{font-weight:800;font-size:18px}
+.phr .jp1{font-size:14px;color:var(--soft)}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px}
+.chk label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--warn)}
+/* find */
+.map{margin:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--brand2)}
+.map svg{display:block;width:100%;height:auto}
+.kv{margin:0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.kv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.kv div:first-child{border-top:0}
+.kv dt{color:var(--soft);font-size:14px}
+.kv dd{margin:0;font-weight:600}
+.linkbtn{display:flex;align-items:center;justify-content:center;height:52px;margin:14px 16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;text-decoration:none}
+/* language overlay */
+.langov{position:fixed;inset:0;z-index:60;background:var(--brand);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:480px;margin:0 auto}
+.langov .mark{margin-bottom:18px}
+.langov h2{margin:0 0 4px;font-size:24px}
+.langov p{margin:0 0 20px;opacity:.85;font-size:14px}
+.langov button{display:flex;justify-content:space-between;align-items:center;width:100%;height:58px;margin-bottom:10px;border-radius:14px;background:#fff;color:#1b1c1a;padding:0 18px;font-weight:800;font-size:18px}
+.langov button small{font-weight:500;color:#62655f;font-size:13px}
+/* owner notes */
+.owner{margin:20px 16px;border:2px dashed var(--straw);border-radius:16px;padding:14px 16px;font-size:14px}
+.owner h3{margin:0 0 6px;font-size:15px}
+.owner ul{margin:6px 0 0;padding-left:18px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>window.MENU_DATA={"site_url": "", "preview_note": "Sample made for this shop by Sky Sekine · お店専用サンプル（未確認）", "owner_notes": ["Ashita no Jo 様専用のサンプルです。実際のメニュー・写真・アレルゲン情報はお申し込み後にお店と確認して作成します。", "This is a sample made for your shop. The real menu, photos and allergen info are built with you after you order."], "shop": {"slug": "ashita-no-jo", "name": "Ashita no Jo", "name_ja": "明日のじょう", "mark": "明", "area": "Nishi-Kasai", "languages": ["en", "ko", "tw", "cn", "ja"], "theme": {"brand": "#2f5b3c", "brand_text_dark": "#93cfa1", "accent": "#e2b04a"}, "tagline": {"en": "Neighbourhood izakaya: sashimi from Toyosu market, grilled skewers and horumon.", "ko": "도요스 시장 직송 회, 꼬치구이, 호르몬을 즐기는 동네 이자카야.", "tw": "豐洲市場直送生魚片、串燒與內臟料理的街坊居酒屋。", "cn": "丰洲市场直送刺身、串烧与内脏料理的街坊居酒屋。", "ja": "豊洲直送のお刺身・串・ホルモンの居酒屋。"}, "hours_text": {"en": "Hours: please check at the shop", "ko": "영업시간은 매장에서 확인해 주세요", "tw": "營業時間請於店內確認", "cn": "营业时间请在店内确认", "ja": "営業時間は店頭でご確認ください"}, "cash_only": null, "payment": {"en": "Payment methods: please check at the shop", "ko": "결제 방법은 매장에서 확인해 주세요", "tw": "付款方式請於店內確認", "cn": "付款方式请在店内确认", "ja": "お支払い方法は店頭でご確認ください"}, "address_ja": "5-6-20 Nishikasai, Edogawa-ku", "address_en": "(sample shop)", "access": {"en": "Sample — not confirmed by the shop", "ko": "샘플 — 매장 미확인", "tw": "範例－尚未經店家確認", "cn": "示例－尚未经店家确认", "ja": "サンプル（お店未確認）"}, "seats": {"en": "22 seats at tables · no reservations", "ko": "테이블 22석 · 예약 불가", "tw": "桌席22席・不接受預約", "cn": "桌位22个・不接受预约", "ja": "テーブル22席・予約不可"}, "smoking": {"en": "Non-smoking", "ko": "전석 금연", "tw": "全面禁菸", "cn": "全面禁烟", "ja": "全席禁煙"}, "phone": "", "map_url": "https://www.google.com/maps/place/?q=place_id:ChIJzY1VlXGHGGARRBc0AxZ7YoA", "fav": "sashimi5"}, "categories": [{"id": "food", "name": {"en": "Izakaya dishes", "ko": "이자카야 요리", "tw": "居酒屋料理", "cn": "居酒屋料理", "ja": "一品料理"}, "note": null, "includes": null}], "options": {}, "menu": [{"id": "sashimi5", "cat": "food", "ja": "刺盛り5点", "ro": "Sashimori Go-ten", "price": 1298, "price_confirmed": false, "ticket": null, "tags": ["popular"], "diet": [], "al": ["fish"], "al_confirmed": false, "opts": [], "hue": [200, 220], "sub": {"en": "Sashimi platter, 5 kinds", "ko": "모둠회 5종", "tw": "生魚片拼盤5種", "cn": "刺身拼盘5种", "ja": "刺盛り5点"}, "d": {"en": "Choose 5 kinds of fresh sashimi delivered from Toyosu market. Selection changes with the season.", "ko": "도요스 시장 직송 신선한 회 5종을 골라 드세요. 계절에 따라 바뀝니다.", "tw": "從豐洲市場直送的新鮮生魚片中任選5種，隨季節更換。", "cn": "从丰洲市场直送的新鲜刺身中任选5种，随季节更换。", "ja": "豊洲直送のお刺身からお好きな5点を。季節替わり。"}}, {"id": "motsuni", "cat": "food", "ja": "牛もつ煮込み", "ro": "Gyū Motsu Nikomi", "price": 495, "price_confirmed": false, "ticket": null, "tags": [], "diet": [], "al": ["beef", "soy"], "al_confirmed": false, "opts": [], "hue": [25, 50], "sub": {"en": "Simmered beef offal stew", "ko": "소 곱창 조림", "tw": "燉牛雜", "cn": "炖牛杂", "ja": "牛もつ煮込み"}, "d": {"en": "Beef offal slow-simmered until tender — a classic izakaya dish.", "ko": "부드럽게 푹 조린 소 곱창. 이자카야의 대표 메뉴.", "tw": "慢燉至軟嫩的牛雜，居酒屋經典料理。", "cn": "慢炖至软嫩的牛杂，居酒屋经典菜。", "ja": "じっくり煮込んだ牛もつ。"}}, {"id": "horumon", "cat": "food", "ja": "ホルモン炒め", "ro": "Horumon Itame", "price": 605, "price_confirmed": false, "ticket": null, "tags": [], "diet": [], "al": ["soy"], "al_confirmed": false, "opts": [], "hue": [15, 45], "sub": {"en": "Stir-fried offal (horumon)", "ko": "호르몬 볶음 (곱창 볶음)", "tw": "炒內臟（荷爾蒙）", "cn": "炒内脏（荷尔蒙）", "ja": "ホルモン炒め"}, "d": {"en": "Offal stir-fried with vegetables. Ask staff for today's cut.", "ko": "곱창을 채소와 함께 볶은 요리. 부위는 직원에게 문의하세요.", "tw": "內臟與蔬菜同炒，部位請詢問店員。", "cn": "内脏与蔬菜同炒，部位请询问店员。", "ja": "ホルモンと野菜の炒め物。"}}], "rules": [{"icon": "hand", "t": {"en": "Adults only (20+)", "ko": "20세 이상만 입장 가능", "tw": "僅限20歲以上", "cn": "仅限20岁以上", "ja": "20歳未満入店不可"}, "p": {"en": "No one under 20 may enter, including with a guardian.", "ko": "보호자 동반이라도 20세 미만은 입장할 수 없습니다.", "tw": "未滿20歲者即使有成人陪同也不可入店。", "cn": "未满20岁者即使有成人陪同也不可入店。", "ja": "同伴の方も含め20歳未満の方は入店できません。"}}, {"icon": "bowl", "t": {"en": "Pick your sashimi", "ko": "회 종류를 고르세요", "tw": "可自選生魚片", "cn": "可自选刺身", "ja": "刺盛りは選べます"}, "p": {"en": "For the sashimi platter you choose the fish. The fish changes with the season.", "ko": "모둠회는 원하는 회를 고를 수 있으며 계절마다 바뀝니다.", "tw": "生魚片拼盤可自選魚種，魚種隨季節變化。", "cn": "刺身拼盘可自选鱼种，鱼种随季节变化。", "ja": "刺盛りはお好きなお刺身を選べます（季節替わり）。"}}], "phrases": [["Sumimasen!", "すみません", "Excuse me!", "저기요!", "不好意思！", "不好意思！"], ["Kore o onegaishimasu.", "これをお願いします", "This one, please.", "이거 주세요.", "請給我這個。", "请给我这个。"], ["Gochisōsama deshita!", "ごちそうさまでした", "Thank you for the meal!", "잘 먹었습니다!", "謝謝招待！", "谢谢款待！"], ["Okaikei onegaishimasu.", "お会計お願いします", "The bill, please.", "계산해 주세요.", "麻煩結帳。", "麻烦结账。"]], "preview": true};</script>
+<script>{
+// ===== Tokyo Menus template engine. Data comes from customer.json -> "site" (injected by scripts/build.py) =====
+const D=window.MENU_DATA;
+const S=D.shop;
+const LANGS=[['en','English','English','EN'],['ko','한국어','Korean','한국어'],['tw','繁體中文','Traditional Chinese','繁中'],['cn','简体中文','Simplified Chinese','简中'],['ja','日本語','Japanese','日本語']].filter(l=>(S.languages||['en','ko','tw','cn','ja']).includes(l[0]));
+if(S.theme){const r=document.documentElement.style;if(S.theme.brand)r.setProperty('--brand',S.theme.brand);if(S.theme.brand_text_dark)r.setProperty('--bt',`light-dark(${S.theme.brand},${S.theme.brand_text_dark})`);if(S.theme.accent)r.setProperty('--straw',S.theme.accent)}
+document.title=S.name+' · Menu';
+const T={
+ menu:{en:'Menu',ko:'메뉴',tw:'菜單',cn:'菜单',ja:'メニュー'},
+ home:{en:'Home',ko:'홈',tw:'首頁',cn:'首页',ja:'ホーム'},
+ rules:{en:'How it works',ko:'이용 방법',tw:'用餐須知',cn:'用餐须知',ja:'ご利用案内'},
+ find:{en:'Find us',ko:'오시는 길',tw:'交通位置',cn:'交通位置',ja:'アクセス'},
+ order:{en:'My order',ko:'내 주문',tw:'我的點餐',cn:'我的点餐',ja:'注文リスト'},
+ openNow:{en:'Open now',ko:'영업 중',tw:'營業中',cn:'营业中',ja:'営業中'},
+ closedNow:{en:'Closed now',ko:'영업시간 외',tw:'休息中',cn:'休息中',ja:'営業時間外'},
+ cash:{en:'Cash only',ko:'현금만 가능',tw:'僅收現金',cn:'仅收现金',ja:'現金のみ'},
+ favLabel:{en:"Most popular",ko:'인기 1위',tw:'人氣第一',cn:'人气第一',ja:'一番人気'},
+ tbc:{en:'Price on the board',ko:'가격은 매장 게시판 참고',tw:'價格請見店內看板',cn:'价格请看店内看板',ja:'価格は店内表示'},
+ photo:{en:'Photo coming soon',ko:'사진 준비 중',tw:'照片準備中',cn:'照片准备中',ja:'写真準備中'},
+ what:{en:'What it is',ko:'어떤 요리인가요',tw:'料理介紹',cn:'菜品介绍',ja:'料理について'},
+ incl:{en:'Comes with',ko:'함께 나오는 것',tw:'附餐內容',cn:'配餐内容',ja:'セット内容'},
+ al:{en:'Allergens',ko:'알레르기 성분',tw:'過敏原',cn:'过敏原',ja:'アレルゲン'},
+ alOk:{en:'Confirmed by the shop. Food is prepared in a shared kitchen, so traces of other allergens are possible.',ko:'가게에서 확인했습니다. 같은 주방에서 조리하므로 다른 알레르기 성분이 미량 섞일 수 있습니다.',tw:'已經店家確認。料理在同一廚房製作，可能含有其他過敏原的微量成分。',cn:'已经店家确认。菜品在同一厨房制作，可能含有其他过敏原的微量成分。',ja:'店舗確認済み。同じ厨房で調理しているため、他のアレルゲンが微量混入する可能性があります。'},
+ alNo:{en:'Usual ingredients for this dish, not yet confirmed by the shop. For a serious allergy, use the allergy card.',ko:'이 요리의 일반적인 재료이며 아직 가게의 확인을 받지 않았습니다. 심한 알레르기가 있으면 알레르기 카드를 사용하세요.',tw:'此為這道菜的常見食材，尚未經店家確認。若有嚴重過敏，請使用過敏卡。',cn:'这是该菜品的常见食材，尚未经店家确认。如有严重过敏，请使用过敏卡。',ja:'一般的な材料です（店舗未確認）。重いアレルギーの方はアレルギーカードをご利用ください。'},
+ opts:{en:'Options',ko:'옵션',tw:'選項',cn:'选项',ja:'オプション'},
+ how:{en:'How to order',ko:'주문 방법',tw:'點餐方式',cn:'点餐方式',ja:'注文方法'},
+ howTxt:{en:'Add it to your order, then tap "Show staff" and show your phone to the staff. No talking needed.',ko:'주문에 추가한 뒤 "직원에게 보여주기"를 눌러 휴대폰을 직원에게 보여 주세요. 말하지 않아도 됩니다.',tw:'加入點餐清單後，按「給店員看」並把手機拿給店員，不用開口也能點餐。',cn:'加入点餐清单后，点「给店员看」并把手机拿给店员，不用开口也能点餐。',ja:'リストに追加して「スタッフに見せる」を押し、画面をスタッフにお見せください。'},
+ howTicket:{en:'Buy a ticket at the machine: press button ',ko:'식권 자판기에서 다음 버튼을 누르세요: ',tw:'請在售票機按下按鈕 ',cn:'请在售票机按下按钮 ',ja:'券売機のボタン '},
+ add:{en:'Add to order',ko:'주문에 추가',tw:'加入點餐',cn:'加入点餐',ja:'リストに追加'},
+ added:{en:'Added to your order',ko:'주문에 추가했습니다',tw:'已加入點餐清單',cn:'已加入点餐清单',ja:'追加しました'},
+ back:{en:'Back',ko:'뒤로',tw:'返回',cn:'返回',ja:'戻る'},
+ show:{en:'Show staff',ko:'직원에게 보여주기',tw:'給店員看',cn:'给店员看',ja:'スタッフに見せる'},
+ empty:{en:'Nothing here yet. Open the menu and tap a dish to add it.',ko:'아직 비어 있습니다. 메뉴에서 요리를 눌러 추가하세요.',tw:'目前是空的。打開菜單點選菜色即可加入。',cn:'目前是空的。打开菜单点选菜品即可加入。',ja:'まだ何もありません。メニューから追加してください。'},
+ est:{en:'Estimated total',ko:'예상 합계',tw:'預估金額',cn:'预计金额',ja:'合計の目安'},
+ estNote:{en:'Some prices are shown on the shop board, so the real total may differ.',ko:'일부 가격은 매장 게시판에 표시되므로 실제 금액과 다를 수 있습니다.',tw:'部分價格以店內看板為準，實際金額可能不同。',cn:'部分价格以店内看板为准，实际金额可能不同。',ja:'一部は店内表示価格のため、実際の金額と異なる場合があります。'},
+ done:{en:'Done',ko:'닫기',tw:'完成',cn:'完成',ja:'閉じる'},
+ staffTip:{en:'Show this screen to the staff.',ko:'이 화면을 직원에게 보여 주세요.',tw:'請把這個畫面給店員看。',cn:'请把这个画面给店员看。',ja:''},
+ alCard:{en:'Allergy card',ko:'알레르기 카드',tw:'過敏卡',cn:'过敏卡',ja:'アレルギーカード'},
+ alCardTxt:{en:'Tick anything you are allergic to. It will be added in Japanese to the screen you show staff.',ko:'알레르기가 있는 항목을 선택하세요. 직원에게 보여주는 화면에 일본어로 추가됩니다.',tw:'勾選你過敏的食材，會以日文加在給店員看的畫面上。',cn:'勾选你过敏的食材，会以日文加在给店员看的画面上。',ja:'該当するものを選ぶと、スタッフ用画面に表示されます。'},
+ phrases:{en:'Useful phrases',ko:'유용한 표현',tw:'實用日語',cn:'实用日语',ja:'便利なフレーズ'},
+ maps:{en:'Open in Google Maps',ko:'Google 지도에서 열기',tw:'在 Google 地圖開啟',cn:'在 Google 地图打开',ja:'Google マップで開く'},
+ addr:{en:'Address',ko:'주소',tw:'地址',cn:'地址',ja:'住所'},
+ access:{en:'Getting here',ko:'가는 방법',tw:'交通方式',cn:'交通方式',ja:'アクセス'},
+ hoursK:{en:'Hours',ko:'영업시간',tw:'營業時間',cn:'营业时间',ja:'営業時間'},
+ payK:{en:'Payment',ko:'결제',tw:'付款',cn:'付款',ja:'支払い'},
+ seatsK:{en:'Seats',ko:'좌석',tw:'座位',cn:'座位',ja:'席数'},
+ phoneK:{en:'Phone',ko:'전화',tw:'電話',cn:'电话',ja:'電話'},
+ nsK:{en:'Smoking',ko:'흡연',tw:'吸菸',cn:'吸烟',ja:'喫煙'},
+ langLbl:{en:'Language',ko:'언어',tw:'語言',cn:'语言',ja:'言語'},
+ seeAll:{en:'See the full menu',ko:'전체 메뉴 보기',tw:'查看完整菜單',cn:'查看完整菜单',ja:'メニューを見る'},
+ vegan:{en:'Vegan',ko:'비건',tw:'純素',cn:'纯素',ja:'ヴィーガン'},
+ vegetarian:{en:'Vegetarian',ko:'채식',tw:'素食',cn:'素食',ja:'ベジタリアン'},
+ no_pork:{en:'No pork',ko:'돼지고기 없음',tw:'不含豬肉',cn:'不含猪肉',ja:'豚肉不使用'},
+ no_alcohol:{en:'No alcohol',ko:'알코올 없음',tw:'不含酒精',cn:'不含酒精',ja:'アルコール不使用'},
+ halal_certified:{en:'Halal certified',ko:'할랄 인증',tw:'清真認證',cn:'清真认证',ja:'ハラール認証'}
+};
+const TAG={popular:{en:'No.1 popular',ko:'인기 1위',tw:'人氣第一',cn:'人气第一',ja:'一番人気',c:'y'},chef:{en:"Chef's pick",ko:'셰프 추천',tw:'主廚推薦',cn:'主厨推荐',ja:'店主おすすめ',c:'y'},new:{en:'New',ko:'신메뉴',tw:'新品',cn:'新品',ja:'新メニュー',c:'y'},sweet:{en:'Sweet-savoury',ko:'달콤짭짤',tw:'甜鹹口味',cn:'甜咸口味',ja:'甘辛'},crispy:{en:'Crispy',ko:'바삭함',tw:'酥脆',cn:'酥脆',ja:'サクサク'},raw:{en:'Raw fish',ko:'날생선',tw:'生魚',cn:'生鱼',ja:'生魚',c:'r'},mild:{en:'Mild',ko:'순한 맛',tw:'溫和',cn:'温和',ja:'マイルド'},spicy1:{en:'Spicy',ko:'매운맛',tw:'辣',cn:'辣',ja:'辛口',c:'r'},spicy2:{en:'Very spicy',ko:'아주 매움',tw:'很辣',cn:'很辣',ja:'激辛',c:'r'},rich:{en:'Rich',ko:'진한 맛',tw:'濃郁',cn:'浓郁',ja:'こってり'},light:{en:'Light',ko:'담백함',tw:'清淡',cn:'清淡',ja:'あっさり'},hearty:{en:'Big portion',ko:'푸짐함',tw:'份量大',cn:'分量大',ja:'ボリューム'},nomeat:{en:'No meat in main dish',ko:'메인에 고기 없음',tw:'主菜無肉',cn:'主菜无肉',ja:'主菜に肉なし'},daily:{en:'Changes daily',ko:'매일 변경',tw:'每日更換',cn:'每日更换',ja:'日替わり',c:'y'},adult:{en:'Age 20+',ko:'20세 이상',tw:'限20歲以上',cn:'限20岁以上',ja:'20歳以上',c:'r'},fish:{en:'Fish',ko:'생선',tw:'魚',cn:'鱼',ja:'魚'}};
+const AL={wheat:{en:'Wheat',ko:'밀',tw:'小麥',cn:'小麦',ja:'小麦'},egg:{en:'Egg',ko:'달걀',tw:'蛋',cn:'鸡蛋',ja:'卵'},milk:{en:'Milk',ko:'우유',tw:'乳製品',cn:'乳制品',ja:'乳'},soy:{en:'Soy',ko:'대두',tw:'大豆',cn:'大豆',ja:'大豆'},pork:{en:'Pork',ko:'돼지고기',tw:'豬肉',cn:'猪肉',ja:'豚肉'},beef:{en:'Beef',ko:'소고기',tw:'牛肉',cn:'牛肉',ja:'牛肉'},chicken:{en:'Chicken',ko:'닭고기',tw:'雞肉',cn:'鸡肉',ja:'鶏肉'},fish:{en:'Fish',ko:'생선',tw:'魚類',cn:'鱼类',ja:'魚'},shrimp:{en:'Shrimp',ko:'새우',tw:'蝦',cn:'虾',ja:'えび'},crab:{en:'Crab',ko:'게',tw:'蟹',cn:'蟹',ja:'かに'},squid:{en:'Squid',ko:'오징어',tw:'魷魚',cn:'鱿鱼',ja:'いか'},buckwheat:{en:'Buckwheat',ko:'메밀',tw:'蕎麥',cn:'荞麦',ja:'そば'},peanut:{en:'Peanut',ko:'땅콩',tw:'花生',cn:'花生',ja:'落花生'},walnut:{en:'Walnut',ko:'호두',tw:'核桃',cn:'核桃',ja:'くるみ'},cashew:{en:'Cashew',ko:'캐슈너트',tw:'腰果',cn:'腰果',ja:'カシューナッツ'},sesame:{en:'Sesame',ko:'참깨',tw:'芝麻',cn:'芝麻',ja:'ごま'},alcohol:{en:'Alcohol',ko:'알코올',tw:'酒精',cn:'酒精',ja:'アルコール'},gelatin:{en:'Gelatin',ko:'젤라틴',tw:'明膠',cn:'明胶',ja:'ゼラチン'}};
+const ALLIST=['egg','milk','wheat','buckwheat','peanut','walnut','cashew','shrimp','crab','soy','sesame','fish','squid','pork','beef','chicken','alcohol'];
+const OPT=D.options||{};
+const M=D.menu, CATS=D.categories, RULES=D.rules||[], PHR=D.phrases||[];
+const K='tm-'+(S.slug||'shop');
+let lang=null,order=[],myAl=new Set();
+try{lang=localStorage.getItem(K+'-lang');order=JSON.parse(localStorage.getItem(K+'-order')||'[]');myAl=new Set(JSON.parse(localStorage.getItem(K+'-al')||'[]'))}catch(e){}
+if(!LANGS.some(l=>l[0]===lang))lang=null;
+order=order.filter(o=>M.some(m=>m.id===o.id));
+const save=()=>{try{localStorage.setItem(K+'-lang',lang||'');localStorage.setItem(K+'-order',JSON.stringify(order));localStorage.setItem(K+'-al',JSON.stringify([...myAl]))}catch(e){}};
+const t=o=>o?(typeof o==='string'?o:(o[lang||'en']??o.en??'')):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>'¥'+Number(n).toLocaleString('en-US');
+const $=s=>document.querySelector(s);
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h10"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',cam:'<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',yen:'<path d="M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8"/>',bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 4c-1 2 1 3 0 5M13 4c-1 2 1 3 0 5"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',hand:'<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 14.5V12a1.5 1.5 0 0 1 3 0"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',ticket:'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M10 7v12" stroke-dasharray="2 2"/>',fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>'};
+const ic=(n,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||ICON.info}</svg>`;
+const hue=m=>m.hue||[(m.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0)*37)%360,50];
+const tile=m=>m.photo?`<div class="tile"><img src="${esc(m.photo)}" alt="${esc(t(m.sub)||m.ro)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></div>`:`<div class="tile" style="background:linear-gradient(135deg,hsl(${hue(m)[0]} ${hue(m)[1]}% 38%),hsl(${hue(m)[0]+18} ${hue(m)[1]}% 26%))"><span class="tj">${esc(m.ja)}</span><span class="cam">${ic('cam')}${esc(t(T.photo))}</span></div>`;
+const priceHtml=m=>m.price==null?`<span class="tbc" style="font-size:13px">${esc(t(T.tbc))}</span>`:`${yen(m.price)}${m.price_confirmed===false?'<span class="tbc">✱ '+esc(t(T.tbc))+'</span>':''}`;
+const tagHtml=m=>(m.tags||[]).filter(k=>TAG[k]).map(k=>`<span class="b ${TAG[k].c||''}">${esc(t(TAG[k]))}</span>`).join('')+(m.diet||[]).filter(k=>T[k]).map(k=>`<span class="b">${esc(t(T[k]))}</span>`).join('');
+const hm=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+function openState(){
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+ const mins=now.getHours()*60+now.getMinutes(),day=now.getDay();
+ const sl=(S.open||{})[String(day)]||[];
+ return sl.some(([a,b])=>mins>=hm(a)&&mins<hm(b));
+}
+function topbar(title,backTo){
+ return `<div class="top">${backTo?`<button class="iconbtn" data-go="${backTo}" aria-label="${esc(t(T.back))}">${ic('back',2.2)}</button>`:''}<div class="ttl">${esc(title)}</div>${LANGS.length>1?`<button class="langbtn" data-act="lang" aria-label="${esc(t(T.langLbl))}">${ic('globe')}<span>${esc((LANGS.find(l=>l[0]===lang)||LANGS[0])[3])}</span></button>`:''}</div>`;
+}
+const demoBar=()=>D.preview?`<div class="demo"><span><b>Preview</b> · ${esc(D.preview_note||'Sample made for this shop · 店舗確認前のサンプル')}</span>${D.owner_notes?'<button data-go="owner">Notes</button>':''}</div>`:'';
+function nav(cur){
+ const n=order.reduce((a,o)=>a+o.q,0);
+ const items=[['home','home',T.home],['menu','menu',T.menu],['rules','info',T.rules],['order','bag',T.order]];
+ return `<nav class="nav">${items.map(([k,i,l])=>`<button data-go="${k}" aria-current="${cur===k}">${ic(i)}${esc(t(l))}${k==='order'&&n?`<span class="count">${n}</span>`:''}</button>`).join('')}</nav>`;
+}
+function viewHome(){
+ const fav=M.find(m=>m.id===S.fav)||M[0],open=openState();
+ return demoBar()+topbar(S.name,'')+`
+ <section class="hero">
+  <div class="mark" aria-hidden="true">${esc(S.mark||S.name[0])}</div>
+  <h1>${esc(S.name)}</h1>
+  <div class="jp">${esc(S.name_ja||'')}${S.area?' · '+esc(S.area):''}</div>
+  <p>${esc(t(S.tagline))}</p>
+  <div class="status"><span class="pill ${open?'on':'off'}"><i></i>${esc(t(open?T.openNow:T.closedNow))}</span>${S.cash_only?`<span class="pill y">${esc(t(T.cash))}</span>`:''}</div>
+  <p class="note" style="color:#fff;opacity:.85;margin-top:10px">${esc(t(S.hours_text))}</p>
+ </section>
+ <div class="wrap">
+  ${fav?`<button class="feature" data-go="dish-${fav.id}">${tile(fav)}<div><div class="k">${esc(t(T.favLabel))}</div><div class="n">${esc(fav.ro)}</div><div class="rs">${esc(t(fav.sub))}</div><div class="p" style="margin-top:4px">${fav.price!=null?yen(fav.price):''}</div></div></button>`:''}
+  <div class="big3">
+   <button data-go="menu">${ic('menu')}${esc(t(T.seeAll))}</button>
+   <button data-go="rules">${ic('info')}${esc(t(T.rules))}</button>
+   <button data-go="find">${ic('pin')}${esc(t(T.find))}</button>
+  </div>
+ </div>`+nav('home');
+}
+function viewMenu(){
+ return demoBar()+topbar(t(T.menu),'home')+`<div class="cats" id="cats">${CATS.map((c,i)=>`<button data-cat="${esc(c.id)}" aria-current="${i===0}">${esc(t(c.name))}</button>`).join('')}</div>`+
+ CATS.map(c=>`<section class="sec" id="sec-${esc(c.id)}"><h2>${esc(t(c.name))}</h2>${c.note?`<p class="note">${esc(t(c.note))}</p>`:''}${M.filter(m=>m.cat===c.id&&!m.hidden).map(m=>`<button class="row" data-go="dish-${esc(m.id)}">${tile(m)}<div><div class="rn">${esc(m.ro)}</div><div class="rs">${esc(t(m.sub))}</div>${lang!=='ja'?`<div class="rj">${esc(m.ja)}</div>`:''}<div class="badges">${tagHtml(m)}</div></div><div class="price">${priceHtml(m)}</div></button>`).join('')}</section>`).join('')+
+ (M.some(m=>m.price_confirmed===false)?`<p class="note" style="padding:16px">✱ ${esc(t(T.tbc))}</p>`:'')+nav('menu');
+}
+let sel={q:1};
+function viewDish(id){
+ const m=M.find(x=>x.id===id);if(!m)return '';
+ sel={q:1};
+ const c=CATS.find(c=>c.id===m.cat)||{};
+ return `<div class="sheet" role="dialog" aria-label="${esc(m.ro)}">
+ <div class="closebar"><button class="iconbtn" data-go="menu" aria-label="${esc(t(T.back))}">${ic('back',2.2)}</button><button class="iconbtn" data-go="menu" aria-label="Close">${ic('x',2.2)}</button></div>
+ <div style="margin-top:-64px">${tile(m)}</div>
+ <div class="dh">
+  <div class="badges" style="margin:0 0 8px">${tagHtml(m)}</div>
+  <h2 class="ro">${esc(m.ro)}</h2>
+  <div class="sub">${esc(t(m.sub))}</div>
+  <div class="jpn">${esc(m.ja)}</div>
+  <div class="dprice"><span class="price">${priceHtml(m)}</span></div>
+ </div>
+ <div class="blk"><h3>${esc(t(T.what))}</h3><p>${esc(t(m.d))}</p></div>
+ ${m.includes||c.includes?`<div class="blk"><h3>${esc(t(T.incl))}</h3><p>${esc(t(m.includes||c.includes))}</p></div>`:''}
+ <div class="blk"><h3>${esc(t(T.al))}</h3>${m.al_note?`<p>${esc(t(m.al_note))}</p>`:`<div class="al">${(m.al||[]).map(a=>`<span><i></i>${esc(t(AL[a]||{en:a}))}</span>`).join('')}</div><p class="note" style="margin-top:10px">${esc(t(m.al_confirmed?T.alOk:T.alNo))}</p>`}</div>
+ ${(m.opts||[]).length?`<div class="blk"><h3>${esc(t(T.opts))}</h3>${m.opts.filter(k=>OPT[k]).map(k=>`<div class="opt"><input type="checkbox" id="o-${esc(k)}" data-opt="${esc(k)}"><label for="o-${esc(k)}"><span>${esc(t(OPT[k]))}</span><span class="op">${OPT[k].p?'+'+yen(OPT[k].p):''}</span></label></div>`).join('')}</div>`:''}
+ <div class="blk"><h3>${esc(t(T.how))}</h3><p>${m.ticket?esc(t(T.howTicket))+'<b>'+esc(m.ticket)+'</b>.':esc(t(T.howTxt))}</p></div>
+ <div class="addbar"><div class="qty"><button data-act="dq" aria-label="−">−</button><span id="q">1</span><button data-act="iq" aria-label="+">+</button></div><button class="primary" data-act="add" data-id="${esc(m.id)}">${esc(t(T.add))}</button></div>
+ </div>`;
+}
+const lineKey=(id,o)=>id+'|'+[...o].sort().join(',');
+function viewOrder(){
+ const rows=order.map((o,i)=>{const m=M.find(x=>x.id===o.id);return `<div class="oi"><div><div class="rn">${esc(m.ro)}</div><div class="rs">${esc(t(m.sub))}${o.o.length?' · '+o.o.map(k=>esc(t(OPT[k]))).join(', '):''}</div><div class="rj">${esc(m.ja)}</div></div><div class="qty"><button data-act="oq" data-i="${i}" data-d="-1" aria-label="−">−</button><span>${o.q}</span><button data-act="oq" data-i="${i}" data-d="1" aria-label="+">+</button></div></div>`}).join('');
+ let sum=0,unknown=false;order.forEach(o=>{const m=M.find(x=>x.id===o.id);if(m.price==null)unknown=true;else sum+=(m.price+o.o.reduce((a,k)=>a+(OPT[k]?.p||0),0))*o.q;if(m.price_confirmed===false)unknown=true});
+ return demoBar()+topbar(t(T.order),'menu')+(order.length?rows+`<div class="total"><span>${esc(t(T.est))}</span><span>${yen(sum)}${unknown?'+':''}</span></div>${unknown?`<p class="note" style="padding:0 16px">${esc(t(T.estNote))}</p>`:''}`:`<p class="wrap note" style="font-size:16px">${esc(t(T.empty))}</p>`)+
+ `<div class="wrap"><button class="primary ghost" style="width:100%;margin-bottom:10px" data-go="allergy">${esc(t(T.alCard))}${myAl.size?` (${myAl.size})`:''}</button>${order.length||myAl.size?`<button class="primary" style="width:100%" data-go="staff">${esc(t(T.show))}</button>`:''}</div>`+nav('order');
+}
+function viewStaff(){
+ const items=order.map(o=>{const m=M.find(x=>x.id===o.id);const oj=o.o.map(k=>OPT[k]?.ja||k);return `<li><span>${esc(m.ja)}${oj.length?`<span class="opts">（${esc(oj.join('・'))}）</span>`:''}</span><span>× ${o.q}</span></li>`}).join('');
+ const al=[...myAl].map(a=>AL[a].ja).join('・');
+ return `<div class="staff" role="dialog" aria-label="${esc(t(T.show))}">
+  ${lang!=='ja'?`<p class="tip">${esc(t(T.staffTip))}</p>`:''}
+  <div class="hd">${order.length?'ご注文をお願いします':'アレルギーについて'}</div>
+  ${order.length?`<ul>${items}</ul>`:''}
+  ${al?`<div class="alg">私は【${esc(al)}】のアレルギーがあります。これらを使っていない料理を教えてください。</div>`:''}
+  <div class="thanks">よろしくお願いします。</div>
+  <button class="primary x" data-go="order">${esc(t(T.done))}</button>
+ </div>`;
+}
+function viewAllergy(){
+ return demoBar()+topbar(t(T.alCard),'order')+`<p class="wrap" style="margin:0">${esc(t(T.alCardTxt))}</p><div class="chk">${ALLIST.map(a=>`<label><input type="checkbox" data-al="${a}" ${myAl.has(a)?'checked':''}>${esc(t(AL[a]))}</label>`).join('')}</div><div class="wrap"><button class="primary" style="width:100%" data-go="staff">${esc(t(T.show))}</button></div>`+nav('order');
+}
+function viewRules(){
+ const pi=['en','ko','tw','cn'].indexOf(lang);
+ return demoBar()+topbar(t(T.rules),'home')+RULES.map(r=>`<div class="rule"><div class="ic">${ic(r.icon)}</div><div><h3>${esc(t(r.t))}</h3><p>${esc(t(r.p))}</p></div></div>`).join('')+
+ `<div class="rule" style="border:0"><div class="ic">${ic('shield')}</div><div><h3>${esc(t(T.alCard))}</h3><p>${esc(t(T.alCardTxt))}</p><button class="primary ghost" style="margin-top:10px;width:100%" data-go="allergy">${esc(t(T.alCard))}</button></div></div>`+
+ (PHR.length?`<div class="sec"><h2>${esc(t(T.phrases))}</h2></div><div class="phr">${PHR.map(p=>`<div><div class="say1">${esc(p[0])}</div><div class="jp1">${esc(p[1])} · ${esc(pi<0?p[2]:p[2+pi])}</div></div>`).join('')}</div>`:'')+nav('rules');
+}
+function viewFind(){
+ const rows=[[T.addr,`${esc(S.address_ja||'')}${S.address_en?`<br><span class="note">${esc(S.address_en)}</span>`:''}`],[T.access,esc(t(S.access))],[T.hoursK,esc(t(S.hours_text))],[T.payK,esc(t(S.payment))],[T.seatsK,esc(t(S.seats))],[T.nsK,esc(t(S.smoking))],[T.phoneK,esc(S.phone||'')]].filter(r=>r[1]);
+ return demoBar()+topbar(t(T.find),'home')+`<dl class="kv" style="margin-top:16px">${rows.map(r=>`<div><dt>${esc(t(r[0]))}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`+
+ (S.map_url?`<a class="linkbtn" href="${esc(S.map_url)}" target="_blank" rel="noopener">${ic('pin')}&nbsp;${esc(t(T.maps))}</a>`:'')+nav('');
+}
+function viewOwner(){
+ return topbar('Notes · 店主様へ','home')+`<div class="owner">${(D.owner_notes||[]).map(n=>`<p>${esc(n)}</p>`).join('')}</div>`+nav('');
+}
+function viewLang(){
+ return `<div class="langov" role="dialog" aria-label="Choose your language"><div class="mark" aria-hidden="true">${esc(S.mark||S.name[0])}</div><h2>${esc(S.name)}${S.name_ja?' · '+esc(S.name_ja):''}</h2><p>Choose your language · 언어 선택 · 選擇語言 · 选择语言 · 言語</p>${LANGS.map(l=>`<button data-lang="${l[0]}">${esc(l[1])}<small>${esc(l[2])}</small></button>`).join('')}</div>`;
+}
+function render(){
+ const h=(location.hash||'#home').slice(1);
+ document.documentElement.lang={en:'en',ko:'ko',tw:'zh-Hant',cn:'zh-Hans',ja:'ja'}[lang||'en'];
+ let html;
+ if(!lang&&LANGS.length>1)html=viewHome()+viewLang();
+ else{ if(!lang)lang=LANGS[0][0];
+ if(h.startsWith('dish-'))html=viewMenu()+viewDish(h.slice(5));
+ else if(h==='menu')html=viewMenu();
+ else if(h==='order')html=viewOrder();
+ else if(h==='staff')html=viewOrder()+viewStaff();
+ else if(h==='allergy')html=viewAllergy();
+ else if(h==='rules')html=viewRules();
+ else if(h==='find')html=viewFind();
+ else if(h==='owner'&&D.owner_notes)html=viewOwner();
+ else html=viewHome();}
+ $('#app').innerHTML=html;
+ if(!h.startsWith('dish-'))window.scrollTo(0,0);
+ if(h==='menu')spy();
+}
+function go(to){if(('#'+to)===location.hash)render();else location.hash=to}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1600)}
+function spy(){
+ const secs=[...document.querySelectorAll('.sec[id^=sec-]')];
+ const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const c=e.target.id.slice(4);document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-current',b.dataset.cat===c))}})},{rootMargin:'-130px 0px -60% 0px'});
+ secs.forEach(s=>obs.observe(s));
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-act],[data-lang],[data-cat]');if(!b)return;
+ if(b.dataset.lang){lang=b.dataset.lang;save();render();return}
+ if(b.dataset.cat){const s=document.getElementById('sec-'+b.dataset.cat);if(s)window.scrollTo({top:s.offsetTop-120,behavior:'smooth'});return}
+ if(b.dataset.go){go(b.dataset.go);return}
+ const a=b.dataset.act;
+ if(a==='lang'){lang=null;render();return}
+ if(a==='iq'||a==='dq'){sel.q=Math.max(1,Math.min(20,sel.q+(a==='iq'?1:-1)));$('#q').textContent=sel.q;return}
+ if(a==='add'){
+  const id=b.dataset.id,o=[...document.querySelectorAll('[data-opt]:checked')].map(x=>x.dataset.opt);
+  const ex=order.find(x=>lineKey(x.id,x.o)===lineKey(id,o));
+  if(ex)ex.q=Math.min(20,ex.q+sel.q);else order.push({id,o,q:sel.q});
+  save();toast(t(T.added));go('menu');return}
+ if(a==='oq'){const i=+b.dataset.i;order[i].q+=+b.dataset.d;if(order[i].q<=0)order.splice(i,1);save();render();return}
+});
+document.addEventListener('change',e=>{
+ if(e.target.dataset.al){const k=e.target.dataset.al;e.target.checked?myAl.add(k):myAl.delete(k);save()}
+ const ex=OPT[e.target.dataset.opt]?.excludes;
+ if(ex&&e.target.checked)ex.forEach(k=>{const l=document.getElementById('o-'+k);if(l)l.checked=false});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#dish-'))go('menu')});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
